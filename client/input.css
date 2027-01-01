@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@source "./src";
+
+@theme {
+  --color-ink: #0d0b12;
+  --color-panel: #16131d;
+  --color-raised: #201c2a;
+  --color-line: #2e293b;
+  --color-accent: #ff5c7a;
+  --color-fg: #f3f1f7;
+  --color-dim: #a39db3;
+  --color-danger: #ff6b5e;
+  --color-warn: #ffc857;
+  --color-info: #7cc4ff;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --animate-hero-progress: hero-progress 8s linear forwards;
+
+  @keyframes hero-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+@layer base {
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body { @apply bg-ink font-sans text-fg antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  ::selection { @apply bg-accent text-ink; }
+  button, select, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-raised px-5 py-2.5 text-sm font-semibold text-fg no-underline transition;
+  }
+  .btn:hover { @apply border-fg/40 bg-line; }
+  .btn:disabled { @apply opacity-50; }
+  .btn-sm { @apply px-3.5 py-1.5 text-xs; }
+  .btn-primary { @apply border-accent bg-accent text-ink; }
+  .btn-primary:hover { @apply border-accent bg-accent brightness-110; }
+  .btn-outline { @apply border-fg/30 bg-fg/5 text-fg backdrop-blur-sm; }
+  .btn-outline:hover { @apply border-fg/60 bg-fg/15; }
+  .btn-info { @apply border-info/50 bg-transparent text-info; }
+  .btn-info:hover { @apply border-info bg-info/15; }
+  .btn-danger { @apply border-danger/50 bg-transparent text-danger; }
+  .btn-danger:hover { @apply border-danger bg-danger/15; }
+  .btn-danger-solid { @apply border-danger bg-danger text-ink; }
+  .btn-danger-solid:hover { @apply border-danger bg-danger brightness-110; }
+  .icon-btn {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-raised/80 text-fg transition;
+  }
+  .icon-btn:hover { @apply border-fg/40 bg-line; }
+  .icon-btn:disabled { @apply opacity-40; }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-raised px-4 py-2.5 text-sm text-fg outline-none transition;
+  }
+  .input::placeholder { @apply text-dim; }
+  .input:focus { @apply border-accent shadow-[0_0_0_3px_rgba(255,92,122,0.2)]; }
+  .input:disabled { @apply opacity-40; }
+  .input-invalid { @apply border-danger; }
+  .select { @apply w-auto rounded-full border border-line bg-raised px-4 py-2 text-sm text-fg outline-none transition; }
+  .select:hover { @apply border-fg/40; }
+  .select:focus { @apply border-accent; }
+
+  .card { @apply flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-panel text-left text-fg transition; }
+  .card:hover { @apply border-fg/40 bg-raised; }
+
+  .badge { @apply inline-flex items-center justify-center rounded-md px-2 py-0.5 text-xs font-semibold; }
+  .label { @apply flex flex-col gap-2 text-sm font-semibold text-fg; }
+  .hint { @apply text-xs font-normal text-dim; }
+  .notice { @apply rounded-xl border px-4 py-3 text-sm font-medium; }
+  .notice-warn { @apply border-warn/40 bg-warn/10 text-warn; }
+  .notice-danger { @apply border-danger/40 bg-danger/10 text-danger; }
+  .notice-info { @apply border-line bg-raised text-fg; }
+  .pre { @apply overflow-auto rounded-xl border border-line bg-panel p-4 font-mono text-xs leading-relaxed; }
+  .spinner { @apply inline-block h-9 w-9 animate-spin rounded-full border-[3px] border-line border-t-accent; }
+
+  /* Horizontal rails scroll without a visible scrollbar; arrows and touch do the work. */
+  .rail { scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+}
