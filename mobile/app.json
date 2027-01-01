@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "iSTREAM",
+    "slug": "istream-mobile",
+    "version": "0.1.0",
+    "scheme": "istream",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0d0b12",
+    "ios": {
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
